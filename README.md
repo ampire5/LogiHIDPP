@@ -25,6 +25,20 @@ LOGI_HARDWARE=1 swift test          # also the hardware test, with the mouse con
 swift run logi-probe                # the command-line probe
 ```
 
+## Read the battery of the bound mouse
+
+Call `await mouse.readBatteryStatus()` after binding. Show an unavailable state for `nil`. A missing percentage can mean an unsupported device, a failed read or a binding change during the request. [Battery API](#battery-status)
+
+```mermaid
+flowchart LR
+    A[Bolt or Unifying] --> B[Bound mouse]
+    B --> C{Unified Battery}
+    C -->|Valid response| D[Charge and percentage]
+    C -->|Unavailable| E[nil]
+```
+
+[Roadmap](ROADMAP.md)
+
 ## API in ten lines
 
 ```swift
@@ -397,7 +411,7 @@ final class ScriptedTransport: HIDPPTransport {
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ampire5/LogiHIDPP.git", from: "0.1.0"),
+    .package(url: "https://github.com/ampire5/LogiHIDPP.git", from: "0.1.2"),
 ],
 // in your target:
 dependencies: [.product(name: "LogiHIDPP", package: "LogiHIDPP")]
